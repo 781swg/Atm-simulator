@@ -3,27 +3,11 @@
 #include <stdexcept>
 #include <limits>
 
-Account::Account(const std::string& pin, int balance)
-    : pin(pin), balance(balance) {
-    if (pin.size() != 4) {
-        throw std::invalid_argument("PIN must contain four digits");
+Account::Account(const std::string& number, const std::string& clientNumber, int balance)
+    : number(number), clientNumber(clientNumber), balance(balance) {
+    if (number.empty() || clientNumber.empty() || balance < 0) {
+        throw std::invalid_argument("Invalid account parameters");
     }
-    for (char digit : pin) {
-        if (digit < '0' || digit > '9') {
-            throw std::invalid_argument("PIN must contain four digits");
-        }
-    }
-    if (balance < 0) {
-        throw std::invalid_argument("Balance must be non-negative");
-    }
-}
-
-bool Account::checkPin(const std::string& enteredPin) const {
-    return pin == enteredPin;
-}
-
-int Account::getBalance() const {
-    return balance;
 }
 
 void Account::deposit(int amount) {
